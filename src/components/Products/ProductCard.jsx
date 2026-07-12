@@ -1,130 +1,260 @@
-import { motion, useMotionValue, useTransform } from "framer-motion";
-import { FaArrowRight } from "react-icons/fa";
+import { motion } from "framer-motion";
+import { FaArrowRight, FaStar } from "react-icons/fa";
 
 const ProductCard = ({ product, onViewDetails }) => {
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
-
-  const shadowX = useTransform(rotateY, [-15, 15], [-20, 20]);
-  const shadowY = useTransform(rotateX, [-15, 15], [20, -20]);
-
-  const handleMouseMove = (e) => {
-    const card = e.currentTarget;
-
-    const rect = card.getBoundingClientRect();
-
-    const width = rect.width;
-    const height = rect.height;
-
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const rotateYValue = ((x - width / 2) / (width / 2)) * 10;
-    const rotateXValue = -((y - height / 2) / (height / 2)) * 10;
-
-    rotateX.set(rotateXValue);
-    rotateY.set(rotateYValue);
-  };
-
-  const handleMouseLeave = () => {
-    rotateX.set(0);
-    rotateY.set(0);
-  };
-
   return (
     <motion.div
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: "preserve-3d",
-      }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="group relative overflow-hidden rounded-[30px] border border-green-100 bg-white shadow-xl"
+      transition={{ duration: 0.5 }}
+      whileHover={{ y: -10 }}
+      className="
+        group
+        relative
+        flex
+        h-full
+        flex-col
+        overflow-hidden
+        rounded-[28px]
+        border
+        border-green-100
+        bg-white
+        shadow-md
+        transition-all
+        duration-500
+        hover:border-green-300
+        hover:shadow-[0_30px_60px_rgba(34,197,94,.18)]
+      "
     >
-      {/* Glow */}
-      <motion.div
-        style={{
-          x: shadowX,
-          y: shadowY,
-        }}
-        className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-green-400/20 blur-[80px]"
-      />
+      {/* Decorative Glow */}
+      <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-green-100/40 blur-3xl" />
 
-      {/* Shine */}
-      <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-all duration-1000 group-hover:translate-x-full"></div>
+      {/* ================= IMAGE SECTION ================= */}
 
-      {/* Image */}
-      <div className="relative h-72 overflow-hidden">
+     <div
+  className="
+    relative
+    flex
+    h-[170px]
+    items-center
+    justify-center
+    overflow-hidden
+    rounded-t-[22px]
+    bg-[#F8FBF6]
+    p-5
+  "
+>
+        {/* Background Circle */}
+        <div className="absolute h-64 w-64 rounded-full bg-green-100/60 blur-2xl" />
+
+        {/* Product Image */}
         <motion.img
-          whileHover={{
-            scale: 1.12,
-          }}
-          transition={{ duration: 0.7 }}
           src={product.image}
           alt={product.name}
-          className="h-full w-full object-cover"
+          whileHover={{
+            scale: 1.08,
+            rotate: 2,
+          }}
+          transition={{
+            duration: 0.45,
+          }}
+    className="
+relative
+z-10
+h-[155px]
+w-[155px]
+object-contain
+transition-all
+duration-500
+group-hover:scale-110
+drop-shadow-xl
+"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100"></div>
+        {/* Top Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent" />
 
-        <span className="absolute left-5 top-5 rounded-full bg-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-black backdrop-blur-xl">
-          {product.category}
-        </span>
-
-        {product.tag && (
-          <span className="absolute right-0 top-6 rounded-l-full bg-orange-500 px-5 py-2 text-xs font-bold uppercase tracking-widest text-white">
+        {/* Product Tag */}
+        <div className="absolute right-4 top-4">
+          <span className="rounded-full bg-gradient-to-r from-green-600 to-green-700 px-4 py-1.5 text-xs font-semibold text-white shadow-lg">
             {product.tag}
           </span>
-        )}
+        </div>
       </div>
 
-      {/* Content */}
-      <div
-        className="relative p-7"
-        style={{
-          transform: "translateZ(40px)",
-        }}
-      >
-        <h3 className="text-2xl font-bold text-gray-900 transition group-hover:text-green-700">
+           {/* ================= CONTENT ================= */}
+
+      <div className="flex flex-1 flex-col px-4 py-4">
+
+        {/* Category + Rating */}
+
+        <div className="mb-4 flex items-center justify-between">
+
+          <span
+            className="
+              rounded-full
+              border
+              border-green-200
+              bg-green-50
+              px-3
+              py-1
+              text-xs
+              font-semibold
+              text-green-700
+            "
+          >
+            {product.category}
+          </span>
+
+          <div
+            className="
+              flex
+              items-center
+              gap-1
+              rounded-full
+              bg-amber-50
+              px-3
+              py-1
+              text-sm
+              font-semibold
+              text-amber-600
+            "
+          >
+            <FaStar className="text-xs" />
+            {product.rating}
+          </div>
+
+        </div>
+
+        {/* Product Name */}
+
+        <h3
+          className="
+            text-lg
+            font-bold
+            leading-tight
+            text-gray-900
+            transition-colors
+            duration-300
+            group-hover:text-green-700
+          "
+        >
           {product.name}
         </h3>
 
-        <p className="mt-4 leading-7 text-gray-600">
+        {/* Description */}
+
+        <p
+          className="
+            mt-3
+            line-clamp-2
+            text-sm
+           leading-5
+            text-gray-600
+          "
+        >
           {product.description}
         </p>
 
-        <motion.button
-          whileHover={{
-            scale: 1.05,
-          }}
-          whileTap={{
-            scale: 0.95,
-          }}
-          onClick={onViewDetails}
-          className="mt-8 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-green-600 to-green-700 px-6 py-3 font-semibold text-white shadow-lg"
-        >
-          View Details
+        {/* Origin Card */}
 
-          <motion.span
-            animate={{
-              x: [0, 5, 0],
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 1.5,
-            }}
-          >
-            <FaArrowRight />
-          </motion.span>
-        </motion.button>
+        <div className="mt-3 space-y-1.5 text-sm">
+
+  <div className="flex justify-between">
+
+    <span className="text-gray-400">
+      Origin
+    </span>
+
+    <span className="font-semibold text-gray-700">
+      {product.origin}
+    </span>
+
+  </div>
+
+  <div className="flex justify-between">
+
+    <span className="text-gray-400">
+      Pack
+    </span>
+
+    <span className="font-bold text-green-700">
+      {product.weight}
+    </span>
+
+  </div>
+
+</div>
+
+                {/* Bottom */}
+
+       <div className="mt-4 border-t border-gray-100 pt-4">
+
+  <motion.button
+    whileHover={{ scale: 1.03 }}
+    whileTap={{ scale: 0.96 }}
+    onClick={onViewDetails}
+    className="
+      w-full
+      flex
+      items-center
+      justify-center
+      gap-2
+      rounded-xl
+      bg-gradient-to-r
+      from-green-600
+      to-green-700
+      py-2.5
+      text-sm
+      font-semibold
+      text-white
+      shadow-lg
+      transition-all
+      duration-300
+      hover:from-green-700
+      hover:to-green-800
+    "
+  >
+    View Details
+
+    <motion.span
+      animate={{ x: [0, 4, 0] }}
+      transition={{ duration: 1.2, repeat: Infinity }}
+    >
+      <FaArrowRight />
+    </motion.span>
+
+  </motion.button>
+
+</div>
+
       </div>
 
-      <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-green-500 to-lime-400 transition-all duration-700 group-hover:w-full"></div>
+      {/* Bottom Hover Line */}
+
+      <motion.span
+        className="
+          absolute
+          bottom-0
+          left-0
+          h-[4px]
+          bg-gradient-to-r
+          from-green-500
+          via-lime-400
+          to-green-600
+        "
+        initial={{
+          width: 0,
+        }}
+        whileHover={{
+          width: "100%",
+        }}
+        transition={{
+          duration: 0.35,
+        }}
+      />
+
     </motion.div>
   );
 };

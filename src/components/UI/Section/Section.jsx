@@ -12,7 +12,7 @@ const Section = ({
 }) => {
   return (
     <section
-      className={`relative overflow-hidden py-24 ${backgrounds[background]} ${className}`}
+      className={`relative py-24 ${backgrounds[background]} ${className}`}
     >
       {children}
     </section>

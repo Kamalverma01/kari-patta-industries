@@ -1,55 +1,46 @@
 import { motion } from "framer-motion";
-import { FaArrowRight } from "react-icons/fa";
 
 const WhyChooseCard = ({ item, index }) => {
   const Icon = item.icon;
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 60 }}
+      initial={{ opacity: 0, y: 25 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{
-        duration: 0.6,
-        delay: index * 0.15,
+        duration: 0.45,
+        delay: index * 0.08,
       }}
       whileHover={{
-        y: -8,
+        y: -6,
+        scale: 1.03,
       }}
-      className="group relative overflow-hidden rounded-2xl border border-green-100 bg-white p-5 shadow-lg transition-all duration-500 hover:border-green-500 hover:shadow-[0_18px_45px_rgba(34,197,94,0.22)]"
+      className="group relative overflow-hidden rounded-2xl border border-green-100 bg-white px-4 py-4 shadow-md transition-all duration-500 hover:border-green-500 hover:shadow-xl"
     >
-      {/* Background Glow */}
-      <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-green-200 opacity-0 blur-3xl transition-all duration-500 group-hover:opacity-60"></div>
+      {/* Number */}
+      <span className="absolute right-4 top-3 text-3xl font-extrabold text-green-100 transition group-hover:text-green-200">
+        {String(index + 1).padStart(2, "0")}
+      </span>
 
-      {/* Icon */}
-      <motion.div
-        whileHover={{
-          rotate: 10,
-          scale: 1.15,
-        }}
-        className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-2xl text-green-700 transition-all duration-300 group-hover:bg-green-600 group-hover:text-white"
-      >
-        <Icon />
-      </motion.div>
+      {/* Top Row */}
+      <div className="flex items-center gap-3">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-green-600 to-lime-400 text-lg text-white shadow-md">
+          <Icon />
+        </div>
 
-      {/* Title */}
-      <h3 className="text-xl font-bold text-gray-900 transition-colors duration-300 group-hover:text-green-700">
-        {item.title}
-      </h3>
+        <h3 className="pr-8 text-[18px] font-bold leading-6 text-gray-900 transition-colors group-hover:text-green-700">
+          {item.title}
+        </h3>
+      </div>
 
       {/* Description */}
-      <p className="mt-3 text-sm leading-6 text-gray-600">
-        {item.description}
-      </p>
-
-      {/* Learn More */}
-      <button className="mt-5 flex items-center gap-2 text-sm font-semibold text-green-700 transition-all duration-300 group-hover:gap-4">
-        Learn More
-        <FaArrowRight />
-      </button>
+      <p className="mt-2 text-sm leading-5 text-gray-600 line-clamp-2">
+  {item.description}
+</p>
 
       {/* Bottom Line */}
-      <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-green-500 to-lime-400 transition-all duration-500 group-hover:w-full"></div>
+      <div className="mt-3 h-[3px] w-10 rounded-full bg-gradient-to-r from-green-600 to-lime-400 transition-all duration-500 group-hover:w-20"></div>
     </motion.div>
   );
 };

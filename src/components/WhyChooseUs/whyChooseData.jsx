@@ -13,42 +13,42 @@ const whyChooseData = [
     icon: FaLeaf,
     title: "100% Natural",
     description:
-      "Fresh and naturally processed curry leaves without harmful chemicals.",
+      "Naturally processed curry leaves with no harmful chemicals.",
   },
   {
     id: 2,
     icon: FaIndustry,
     title: "Modern Manufacturing",
     description:
-      "Advanced processing techniques to preserve freshness and aroma.",
+      "Advanced processing for maximum freshness and rich aroma.",
   },
   {
     id: 3,
     icon: FaAward,
     title: "Premium Quality",
     description:
-      "Every product is carefully inspected to meet international standards.",
+      "Carefully inspected to meet international export standards.",
   },
   {
     id: 4,
     icon: FaGlobe,
     title: "Worldwide Export",
     description:
-      "Serving customers across multiple countries with reliable logistics.",
+      "Reliable global supply across multiple international markets.",
   },
   {
     id: 5,
     icon: FaShieldAlt,
     title: "Quality Assurance",
     description:
-      "Strict quality control at every stage from farm to packaging.",
+      "Strict quality checks from farm to final packaging.",
   },
   {
     id: 6,
     icon: FaHandshake,
     title: "Trusted Partner",
     description:
-      "Building long-term relationships through quality and customer satisfaction.",
+      "Long-term partnerships built on trust and consistent quality.",
   },
 ];
 

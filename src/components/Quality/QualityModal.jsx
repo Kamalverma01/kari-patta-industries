@@ -48,7 +48,6 @@ const QualityModal = ({ quality, onClose }) => {
             {/* Header */}
 
             <div className="relative overflow-hidden bg-gradient-to-br from-green-800 via-green-700 to-lime-600 p-10 text-white">
-
               {/* Glow */}
 
               <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/10 blur-3xl"></div>
@@ -80,29 +79,26 @@ const QualityModal = ({ quality, onClose }) => {
               <p className="relative z-10 mt-5 leading-8 text-green-100">
                 {quality.description}
               </p>
-
             </div>
 
             {/* Body */}
 
             <div className="space-y-6 p-10">
-
               <h3 className="text-2xl font-bold text-gray-900">
                 Why this matters?
               </h3>
 
               <p className="leading-8 text-gray-600">
-                Every product passes through a strict quality assurance
-                process including inspection, hygienic manufacturing,
-                modern processing techniques and export-grade packaging.
-                This guarantees freshness, safety, premium quality and
-                complete customer satisfaction.
+                Every product passes through a strict quality assurance process
+                including inspection, hygienic manufacturing, modern processing
+                techniques and export-grade packaging. This guarantees
+                freshness, safety, premium quality and complete customer
+                satisfaction.
               </p>
 
               {/* Checklist */}
 
               <div className="grid gap-4 md:grid-cols-2">
-
                 {[
                   "Modern Manufacturing",
                   "Export Quality",
@@ -121,12 +117,9 @@ const QualityModal = ({ quality, onClose }) => {
                   >
                     <FaCheckCircle className="text-green-600" />
 
-                    <span className="font-medium text-gray-700">
-                      {item}
-                    </span>
+                    <span className="font-medium text-gray-700">{item}</span>
                   </motion.div>
                 ))}
-
               </div>
 
               {/* Bottom Button */}
@@ -137,7 +130,6 @@ const QualityModal = ({ quality, onClose }) => {
               >
                 Close
               </button>
-
             </div>
           </motion.div>
         </div>

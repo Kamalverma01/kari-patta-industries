@@ -1,33 +1,51 @@
+import { motion } from "framer-motion";
+import {
+  FaLeaf,
+  FaSeedling,
+  FaBoxOpen,
+  FaAppleAlt,
+  FaSpa,
+  FaTruck,
+  FaThLarge,
+} from "react-icons/fa";
+
 const categories = [
-  "All",
-  "Fresh",
-  "Powder",
-  "Dry",
-  "Seeds",
-  "Plant",
-  "Export",
+  { name: "All", icon: <FaThLarge /> },
+  { name: "Fresh", icon: <FaLeaf /> },
+  { name: "Powder", icon: <FaSpa /> },
+  { name: "Dry", icon: <FaBoxOpen /> },
+  { name: "Seeds", icon: <FaSeedling /> },
+  { name: "Plant", icon: <FaAppleAlt /> },
+  { name: "Export", icon: <FaTruck /> },
 ];
 
-const ProductFilter = ({
-  activeCategory,
-  setActiveCategory,
-}) => {
+const ProductFilter = ({ activeCategory, setActiveCategory }) => {
   return (
     <div className="mb-14 flex flex-wrap justify-center gap-4">
       {categories.map((category) => (
-        <button
-          key={category}
-          onClick={() =>
-            setActiveCategory(category)
-          }
-          className={`rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 ${
-            activeCategory === category
-              ? "bg-green-700 text-white shadow-lg"
-              : "border border-green-300 bg-white text-green-700 hover:bg-green-700 hover:text-white"
+        <motion.button
+          key={category.name}
+          whileHover={{ scale: 1.05, y: -2 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setActiveCategory(category.name)}
+          className={`group flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 ${
+            activeCategory === category.name
+              ? "bg-green-700 text-white shadow-xl shadow-green-200"
+              : "border border-green-200 bg-white text-green-700 hover:bg-green-50 hover:border-green-400"
           }`}
         >
-          {category}
-        </button>
+          <span
+            className={`text-lg transition ${
+              activeCategory === category.name
+                ? "text-white"
+                : "text-green-600 group-hover:text-green-700"
+            }`}
+          >
+            {category.icon}
+          </span>
+
+          {category.name}
+        </motion.button>
       ))}
     </div>
   );

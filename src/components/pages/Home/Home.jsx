@@ -7,10 +7,10 @@ import Manufacturing from "../../Manufacturing/Manufacturing";
 import WhyChooseUs from "../../WhyChooseUs/WhyChooseUs";
 import Quality from "../../Quality/Quality";
 import GlobalPresence from "../../GlobalPresence/GlobalPresence";
-import Certifications from "../../Certifications/Certifications";
+import Clients  from "../../Clients/client";
 import Testimonials from "../../Testimonials/Testimonials";
 import FAQ from "../../FAQ/FAQ";
-import CTA from "../../CTA/CTA";
+// import CTA from "../../CTA/CTA";
 import Contact from "../../Contact/Contact";
 import Footer from "../../Footer/Footer";
 
@@ -51,8 +51,8 @@ const Home = () => {
         <GlobalPresence />
       </section>
 
-      <section id="certifications">
-        <Certifications />
+      <section id="Clients ">
+        <Clients  />
       </section>
 
       <section id="testimonials">
@@ -63,9 +63,9 @@ const Home = () => {
         <FAQ />
       </section>
 
-      <section id="cta">
+      {/* <section id="cta">
         <CTA />
-      </section>
+      </section> */}
 
       <section id="contact">
         <Contact />

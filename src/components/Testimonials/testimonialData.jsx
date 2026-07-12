@@ -1,73 +1,75 @@
-import {
-  FaQuoteLeft,
-  FaStar,
-} from "react-icons/fa";
+import { FaQuoteLeft } from "react-icons/fa";
 
 const testimonialData = [
   {
     id: 1,
-    name: "John Anderson",
-    company: "Fresh Foods Ltd.",
+    name: "Michael Thompson",
+    company: "Fresh Harvest Foods Ltd.",
     country: "United Kingdom",
     image: "https://i.pravatar.cc/300?img=12",
     rating: 5,
     quote:
-      "The quality of curry leaves is outstanding. Fresh packaging and timely delivery exceeded our expectations.",
+      "We have been sourcing curry leaves for more than two years and every shipment arrives fresh, hygienically packed and exactly on schedule. Their professionalism and consistency have made them one of our most trusted export partners.",
     icon: FaQuoteLeft,
   },
+
   {
     id: 2,
-    name: "Ahmed Khan",
-    company: "Dubai Spices LLC",
-    country: "UAE",
+    name: "Ahmed Al Mansoori",
+    company: "Dubai Spice Trading LLC",
+    country: "United Arab Emirates",
     image: "https://i.pravatar.cc/300?img=15",
     rating: 5,
     quote:
-      "Very professional export service. Excellent product quality and international packaging standards.",
+      "The packaging quality is exceptional and every export shipment meets international standards. Communication is excellent and deliveries are always on time.",
     icon: FaQuoteLeft,
   },
+
   {
     id: 3,
-    name: "Sophia Martin",
-    company: "Nature Foods",
+    name: "Sophia Müller",
+    company: "Nature Organic GmbH",
     country: "Germany",
     image: "https://i.pravatar.cc/300?img=23",
     rating: 5,
     quote:
-      "Reliable supplier with premium products. We have been importing for years without any issues.",
+      "Finding a reliable supplier is difficult, but their product quality and customer service have exceeded every expectation. We highly recommend them.",
     icon: FaQuoteLeft,
   },
+
   {
     id: 4,
-    name: "Rajesh Sharma",
-    company: "Green Agro",
-    country: "India",
+    name: "James Wilson",
+    company: "Global Agro Imports",
+    country: "Australia",
     image: "https://i.pravatar.cc/300?img=33",
     rating: 5,
     quote:
-      "Excellent customer support and premium quality products. Highly recommended.",
+      "Every order reflects outstanding quality control and careful packaging. We appreciate their dedication to maintaining freshness throughout the export process.",
     icon: FaQuoteLeft,
   },
+
   {
     id: 5,
-    name: "Mohamed Ali",
-    company: "Global Herbs",
+    name: "Mohammed Al Hashmi",
+    company: "Gulf Premium Herbs",
     country: "Qatar",
     image: "https://i.pravatar.cc/300?img=52",
     rating: 5,
     quote:
-      "Their export process is smooth and every shipment arrives fresh and perfectly packed.",
+      "Excellent service, premium products and a highly professional export team. Every shipment has arrived exactly as promised with consistent quality.",
     icon: FaQuoteLeft,
   },
+
   {
     id: 6,
-    name: "Emily Wilson",
-    company: "Organic Market",
-    country: "Australia",
+    name: "Emily Carter",
+    company: "Organic Choice Market",
+    country: "Canada",
     image: "https://i.pravatar.cc/300?img=47",
     rating: 5,
     quote:
-      "One of the best suppliers we've worked with. Consistent quality and timely delivery.",
+      "Their attention to detail, sustainable packaging and premium quality have helped us build long-term confidence in their products. Truly an outstanding supplier.",
     icon: FaQuoteLeft,
   },
 ];

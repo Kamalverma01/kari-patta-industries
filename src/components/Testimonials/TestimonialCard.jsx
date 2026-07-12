@@ -1,84 +1,155 @@
 import { motion } from "framer-motion";
-import { FaArrowRight, FaStar } from "react-icons/fa";
+import {
+  FaArrowRight,
+  FaQuoteLeft,
+  FaStar,
+  FaCheckCircle,
+} from "react-icons/fa";
 
-const TestimonialCard = ({ item, index, onReadMore }) => {
-  const QuoteIcon = item.icon;
-
+const TestimonialCard = ({ item, onReadMore }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{
-        duration: 0.6,
-        delay: index * 0.15,
-      }}
       whileHover={{
-        y: -12,
-        scale: 1.02,
+        y: -10,
       }}
-      className="group relative overflow-hidden rounded-3xl border border-green-100 bg-white p-8 shadow-lg transition-all duration-500 hover:border-green-500 hover:shadow-[0_25px_70px_rgba(34,197,94,0.25)]"
+      transition={{
+        duration: 0.35,
+      }}
+      className="
+      group
+      relative
+      overflow-hidden
+      rounded-[30px]
+      border
+      border-green-100
+      bg-white
+      p-4
+      shadow-lg
+      transition-all
+      duration-500
+      hover:border-green-400
+      hover:shadow-[0_25px_60px_rgba(34,197,94,.18)]
+      "
     >
       {/* Glow */}
 
-      <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-green-300/20 opacity-0 blur-3xl transition-all duration-500 group-hover:opacity-100"></div>
+      <div
+        className="
+        absolute
+        -right-20
+        -top-20
+        h-44
+        w-44
+        rounded-full
+        bg-green-300/20
+        blur-3xl
+        opacity-0
+        transition-all
+        duration-500
+        group-hover:opacity-100
+        "
+      />
 
-      {/* Quote */}
+      {/* Quote Icon */}
 
-      <motion.div
-        whileHover={{
-          rotate: 15,
-          scale: 1.15,
-        }}
-        className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-green-600 to-green-500 text-3xl text-white shadow-lg"
+      <div
+        className="
+        flex
+        h-10
+        w-10
+        items-center
+        justify-center
+        rounded-2xl
+        bg-gradient-to-r
+        from-green-600
+        to-green-500
+        text-white
+        shadow-lg
+        "
       >
-        <QuoteIcon />
-      </motion.div>
+        <FaQuoteLeft className="text-lg" />
+      </div>
 
       {/* Rating */}
 
-      <div className="mb-5 flex gap-1">
-
-        {[...Array(item.rating)].map((_, i) => (
+      <div className="mt-6 flex items-center gap-1">
+        {[...Array(item.rating)].map((_, index) => (
           <FaStar
-            key={i}
-            className="text-lg text-yellow-400"
+            key={index}
+            className="text-sm text-yellow-400"
           />
-        ))}
+        ))
+        }
 
+        <span className="ml-2 text-sm font-medium text-gray-500">
+          5.0 Rating
+        </span>
       </div>
 
       {/* Review */}
 
-      <p className="leading-8 text-gray-600 italic">
+      <p
+        className="
+        mt-4
+line-clamp-4
+text-sm
+leading-7
+        text-gray-600
         "
-        {item.quote.length > 120
-          ? item.quote.substring(0, 120) + "..."
-          : item.quote}
-        "
+      >
+        “{item.quote}”
       </p>
+
+      {/* Divider */}
+
+      <div className="my-4 h-px bg-gray-100"></div>
 
       {/* User */}
 
-      <div className="mt-8 flex items-center gap-4">
+      <div className="flex items-center gap-4">
 
         <img
           src={item.image}
           alt={item.name}
-          className="h-16 w-16 rounded-full border-4 border-green-100 object-cover"
+          className="
+          h-12
+          w-12
+          rounded-full
+          border-4
+          border-green-100
+          object-cover
+          "
         />
 
-        <div>
+        <div className="flex-1">
 
-          <h4 className="text-lg font-bold text-gray-900">
-            {item.name}
-          </h4>
+          <div className="flex items-center gap-2">
+
+            <h3 className="font-bold text-gray-900">
+              {item.name}
+            </h3>
+
+            <FaCheckCircle className="text-sm text-green-600" />
+
+          </div>
 
           <p className="text-sm text-gray-500">
             {item.company}
           </p>
 
-          <span className="text-sm font-medium text-green-700">
+          <span
+            className="
+            mt-1
+            inline-block
+            rounded-full
+            bg-green-50
+            px-3
+            py-1
+            text-xs
+            font-medium
+            text-green-700
+            "
+          >
             {item.country}
           </span>
 
@@ -90,15 +161,41 @@ const TestimonialCard = ({ item, index, onReadMore }) => {
 
       <button
         onClick={onReadMore}
-        className="mt-8 flex items-center gap-2 font-semibold text-green-700 transition-all duration-300 group-hover:gap-4"
+        className="
+        mt-4
+        inline-flex
+        items-center
+        gap-2
+        font-semibold
+        text-green-700
+        transition-all
+        duration-300
+        group-hover:gap-4
+        "
       >
-        Read Full Review
+        Read Full Story
+
         <FaArrowRight />
+
       </button>
 
       {/* Bottom Border */}
 
-      <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-green-500 to-lime-400 transition-all duration-700 group-hover:w-full"></div>
+      <div
+        className="
+        absolute
+        bottom-0
+        left-0
+        h-1
+        w-0
+        bg-gradient-to-r
+        from-green-600
+        to-lime-400
+        transition-all
+        duration-700
+        group-hover:w-full
+        "
+      />
     </motion.div>
   );
 };

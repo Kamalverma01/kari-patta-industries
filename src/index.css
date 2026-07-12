@@ -1,5 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap");
 @import "tailwindcss";
+
 
 /* Theme */
 :root{
@@ -16,11 +17,12 @@ html{
 
 /* Body */
 body{
-  font-family:"Poppins",sans-serif;
+  font-family:"Plus Jakarta Sans",sans-serif;
   background:var(--light);
   color:var(--dark);
   overflow-x:hidden;
   line-height:1.6;
+  font-weight:500;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
 }
@@ -92,4 +94,96 @@ button{
   .auto-scroll-track{
     animation:none;
   }
+}
+
+
+@keyframes certificationScroll {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-certification {
+  animation: certificationScroll 28s linear infinite;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #ecfdf5;
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(#16a34a, #84cc16);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #15803d;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #16a34a #ecfdf5;
+}
+
+@keyframes clientLeft {
+
+from{
+ transform:translateX(0);
+}
+
+to{
+ transform:translateX(-25%);
+}
+
+}
+
+
+@keyframes clientRight {
+
+from{
+ transform:translateX(-25%);
+}
+
+to{
+ transform:translateX(0);
+}
+
+}
+
+
+
+.client-track-left{
+
+display:flex;
+width:max-content;
+animation:clientLeft 35s linear infinite;
+
+}
+
+
+
+.client-track-right{
+
+display:flex;
+width:max-content;
+animation:clientRight 35s linear infinite;
+
+}
+
+
+
+.client-track-left:hover,
+.client-track-right:hover{
+
+animation-play-state:paused;
+
 }

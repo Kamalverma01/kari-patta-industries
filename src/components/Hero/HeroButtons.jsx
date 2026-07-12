@@ -1,53 +1,144 @@
 import { motion } from "framer-motion";
-import { FaArrowRight } from "react-icons/fa";
+import {
+  FaArrowRight,
+  FaPhoneAlt,
+} from "react-icons/fa";
 
 const HeroButtons = () => {
   return (
-    <div className="mt-6 flex flex-wrap gap-3">
-      {/* Primary Button */}
+    <div
+      className="
+      mt-10
+      flex
+      flex-wrap
+      items-center
+      gap-5
+      "
+    >
+
+      {/* ================= Primary Button ================= */}
+
       <motion.a
         href="#products"
-        whileHover={{ scale: 1.05, y: -3 }}
-        whileTap={{ scale: 0.96 }}
-        className="group relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-green-600 to-green-700 px-6 py-2.5 text-sm font-semibold text-white shadow-[0_15px_35px_rgba(34,197,94,0.45)] transition-all duration-300"
+        whileHover={{
+          y: -4,
+          scale: 1.03,
+        }}
+        whileTap={{
+          scale: 0.97,
+        }}
+        className="
+        group
+        relative
+        overflow-hidden
+        rounded-2xl
+        bg-gradient-to-r
+        from-green-700
+        to-green-600
+        px-8
+        py-4
+        text-white
+        shadow-[0_18px_45px_rgba(22,163,74,.35)]
+        transition-all
+        duration-500
+        "
       >
-        {/* Shine Effect */}
-        <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full"></span>
 
-        <span className="relative z-10 flex items-center gap-3">
+        {/* Shine */}
+
+        <span
+          className="
+          absolute
+          inset-0
+          -translate-x-full
+          bg-gradient-to-r
+          from-transparent
+          via-white/30
+          to-transparent
+          transition-transform
+          duration-1000
+          group-hover:translate-x-full
+          "
+        />
+
+        <span
+          className="
+          relative
+          z-10
+          flex
+          items-center
+          gap-3
+          text-base
+          font-semibold
+          "
+        >
           Explore Products
+
           <motion.span
-            animate={{ x: [0, 5, 0] }}
+            animate={{
+              x: [0, 5, 0],
+            }}
             transition={{
-              duration: 1.5,
               repeat: Infinity,
+              duration: 1.5,
             }}
           >
             <FaArrowRight />
           </motion.span>
+
         </span>
+
       </motion.a>
 
-      {/* Secondary Button */}
+      {/* ================= Secondary Button ================= */}
+
       <motion.a
         href="#contact"
-        whileHover={{ scale: 1.05, y: -3 }}
-        whileTap={{ scale: 0.96 }}
-        className="group inline-flex items-center rounded-full border border-white/25 bg-white/10 px-6 py-2.5 text-sm font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:border-green-400 hover:bg-white/15"
+        whileHover={{
+          y: -4,
+          scale: 1.03,
+        }}
+        whileTap={{
+          scale: 0.97,
+        }}
+        className="
+        group
+        flex
+        items-center
+        gap-3
+        rounded-2xl
+        border-2
+        border-green-600
+        bg-white/80
+        px-8
+        py-4
+        text-green-700
+        backdrop-blur-xl
+        transition-all
+        duration-500
+        hover:bg-green-600
+        hover:text-white
+        "
       >
-        Request Quote
 
-        <motion.span
-          className="ml-3"
-          animate={{ x: [0, 4, 0] }}
+        <motion.div
+          animate={{
+            rotate: [0, 12, 0],
+          }}
           transition={{
-            duration: 1.5,
             repeat: Infinity,
+            duration: 2,
           }}
         >
-          →
-        </motion.span>
+          <FaPhoneAlt />
+        </motion.div>
+
+        <span className="font-semibold">
+          Contact Us
+        </span>
+
       </motion.a>
+
     </div>
   );
 };

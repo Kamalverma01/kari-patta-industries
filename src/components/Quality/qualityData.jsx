@@ -26,8 +26,7 @@ const qualityData = [
     id: 3,
     icon: FaFlask,
     title: "Lab Tested",
-    description:
-      "Every batch is tested for purity, freshness and food safety.",
+    description: "Every batch is tested for purity, freshness and food safety.",
   },
   {
     id: 4,
@@ -47,8 +46,7 @@ const qualityData = [
     id: 6,
     icon: FaCheckCircle,
     title: "Quality Checked",
-    description:
-      "Multiple quality inspections before dispatch to customers.",
+    description: "Multiple quality inspections before dispatch to customers.",
   },
 ];
 

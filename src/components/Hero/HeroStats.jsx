@@ -1,71 +1,124 @@
 import { motion } from "framer-motion";
-import {
-  FaUsers,
-  FaGlobeAsia,
-  FaLeaf,
-} from "react-icons/fa";
-
-const stats = [
-  {
-    number: "500+",
-    title: "Happy Clients",
-    icon: <FaUsers />,
-  },
-  {
-    number: "25+",
-    title: "Countries Exported",
-    icon: <FaGlobeAsia />,
-  },
-  {
-    number: "100%",
-    title: "Natural Products",
-    icon: <FaLeaf />,
-  },
-];
+import { heroStats } from "./heroData";
 
 const HeroStats = () => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 60 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        delay: 0.8,
-        duration: 0.8,
-      }}
-      className="mt-6 grid w-full grid-cols-1 gap-3 sm:grid-cols-3"
+    <div
+      className="
+      absolute
+      right-0
+      top-1/2
+      hidden
+      -translate-y-1/2
+      xl:flex
+      xl:flex-col
+      xl:gap-6
+      "
     >
-      {stats.map((item, index) => (
-        <motion.div
-          key={index}
-          whileHover={{
-            y: -8,
-            scale: 1.03,
-          }}
-          transition={{
-            duration: 0.3,
-          }}
-          className="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur-xl"
-        >
-          {/* Glow */}
-          <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-green-400/10 blur-3xl transition-all duration-500 group-hover:bg-green-400/20"></div>
+      {heroStats.map((item, index) => {
+        const Icon = item.icon;
 
-          {/* Icon */}
-          <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-green-500/20 text-xl text-green-300">
-            {item.icon}
-          </div>
+        return (
+          <motion.div
+            key={item.id}
+            initial={{
+              opacity: 0,
+              x: 80,
+            }}
+            animate={{
+              opacity: 1,
+              x: 0,
+            }}
+            transition={{
+              delay: 0.5 + index * 0.25,
+              duration: 0.8,
+            }}
+            whileHover={{
+              y: -8,
+              scale: 1.04,
+            }}
+            className="
+            group
+            relative
+            overflow-hidden
+            rounded-[26px]
+            border
+            border-white/30
+            bg-white/75
+            px-6
+            py-5
+            shadow-[0_20px_60px_rgba(0,0,0,.12)]
+            backdrop-blur-2xl
+            "
+          >
+            {/* Glow */}
 
-          {/* Number */}
-          <h2 className="bg-gradient-to-r from-green-300 via-lime-200 to-white bg-clip-text text-2xl font-extrabold text-transparent">
-            {item.number}
-          </h2>
+            <div
+              className="
+              absolute
+              -right-10
+              -top-10
+              h-28
+              w-28
+              rounded-full
+              bg-green-400/20
+              blur-3xl
+              transition-all
+              duration-500
+              group-hover:scale-125
+              "
+            />
 
-          {/* Title */}
-          <p className="mt-1 text-xs tracking-wide text-gray-300">
-            {item.title}
-          </p>
-        </motion.div>
-      ))}
-    </motion.div>
+            {/* Icon */}
+
+            <div
+              className="
+              mb-4
+              flex
+              h-14
+              w-14
+              items-center
+              justify-center
+              rounded-2xl
+              bg-gradient-to-br
+              from-green-700
+              to-green-500
+              text-2xl
+              text-white
+              shadow-lg
+              "
+            >
+              <Icon />
+            </div>
+
+            {/* Number */}
+
+            <h2
+              className="
+              text-3xl
+              font-black
+              text-green-700
+              "
+            >
+              {item.number}
+            </h2>
+
+            {/* Title */}
+
+            <p
+              className="
+              mt-1
+              text-sm
+              font-medium
+              text-gray-600
+              "
+            >
+              {item.title}
+            </p>
+          </motion.div>
+        );
+      })}
+    </div>
   );
 };
 

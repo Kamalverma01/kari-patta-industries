@@ -7,7 +7,7 @@ import Container from "../UI/Container/Container";
 
 const About = () => {
   return (
-    <Section background="light" className="!pt-10 !pb-24">
+    <Section background="light" className="!pt-4 !pb-14">
       <SectionBackground />
 
       <Container>
