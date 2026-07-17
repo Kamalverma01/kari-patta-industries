@@ -22,7 +22,7 @@ const CTAButtons = () => {
       {/* Contact Button */}
 
       <motion.a
-        href="#contact"
+        href="/contact"
         whileHover={{
           scale: 1.05,
           y: -3,
@@ -52,7 +52,7 @@ const CTAButtons = () => {
       {/* Quote Button */}
 
       <motion.a
-        href="#products"
+        href="/products"
         whileHover={{
           scale: 1.05,
           y: -3,

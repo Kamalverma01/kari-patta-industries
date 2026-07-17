@@ -3,54 +3,40 @@ import {
   FaBars,
   FaTimes,
   FaLeaf,
+  FaShoppingCart,
 } from "react-icons/fa";
+import { Link, useLocation } from "react-router-dom";
+import { useCart } from "../Products/CartContext";
 
 import TopBar from "./TopBar";
 import MobileMenu from "./MobileMenu";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Products", href: "#products" },
-  { name: "Manufacturing", href: "#manufacturing" },
-  { name: "Quality", href: "#quality" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", to: "/" },
+  { name: "About", to: "/about" },
+  { name: "Products", to: "/products" },
+  { name: "Manufacturing", to: "/manufacturing" },
+  { name: "Quality", to: "/quality" },
+  { name: "Contact", to: "/contact" },
 ];
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const { cartCount } = useCart();
+  const location = useLocation();
+  const activePath = location.pathname;
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
-
-      const sections = document.querySelectorAll("section[id]");
-
-      sections.forEach((section) => {
-        const top = section.offsetTop - 140;
-        const height = section.offsetHeight;
-        const id = section.getAttribute("id");
-
-        if (
-          window.scrollY >= top &&
-          window.scrollY < top + height
-        ) {
-          setActiveSection(id);
-        }
-      });
     };
 
     window.addEventListener("scroll", handleScroll);
 
     handleScroll();
 
-    return () =>
-      window.removeEventListener(
-        "scroll",
-        handleScroll
-      );
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
@@ -70,8 +56,8 @@ const Navbar = () => {
 
             {/* Logo */}
 
-            <a
-              href="#home"
+            <Link
+              to="/"
               className="group flex items-center gap-3"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-green-700 to-green-500 transition duration-300 group-hover:rotate-12 group-hover:scale-110">
@@ -87,7 +73,7 @@ const Navbar = () => {
                   Industries
                 </p>
               </div>
-            </a>
+            </Link>
 
             {/* Desktop Menu */}
 
@@ -95,13 +81,14 @@ const Navbar = () => {
 
               {navLinks.map((item) => {
                 const active =
-                  activeSection ===
-                  item.href.replace("#", "");
+                  item.to === "/"
+                    ? activePath === "/"
+                    : activePath === item.to;
 
                 return (
-                  <a
+                  <Link
                     key={item.name}
-                    href={item.href}
+                    to={item.to}
                     className={`relative font-medium transition-all duration-300 ${
                       active
                         ? "text-green-700"
@@ -117,19 +104,25 @@ const Navbar = () => {
                           : "w-0 group-hover:w-full"
                       }`}
                     />
-                  </a>
+                  </Link>
                 );
               })}
             </nav>
 
             {/* Quote Button */}
 
-            <div className="hidden lg:block">
+            <div className="hidden items-center gap-3 lg:flex">
+              <Link
+                to="/cart"
+                className="flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 py-2.5 font-semibold text-green-700 transition-all duration-300 hover:bg-green-100"
+              >
+                <FaShoppingCart />
+                Cart ({cartCount})
+              </Link>
 
               <button className="rounded-full bg-gradient-to-r from-green-700 to-green-500 px-7 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_35px_rgba(34,197,94,.35)]">
                 Get Quote
               </button>
-
             </div>
 
             {/* Mobile */}

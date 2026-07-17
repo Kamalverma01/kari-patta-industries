@@ -19,7 +19,7 @@ const HeroButtons = () => {
       {/* ================= Primary Button ================= */}
 
       <motion.a
-        href="#products"
+        href="/products"
         whileHover={{
           y: -4,
           scale: 1.03,
@@ -93,7 +93,7 @@ const HeroButtons = () => {
       {/* ================= Secondary Button ================= */}
 
       <motion.a
-        href="#contact"
+        href="/contact"
         whileHover={{
           y: -4,
           scale: 1.03,

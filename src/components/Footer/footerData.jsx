@@ -8,23 +8,23 @@ import {
 export const quickLinks = [
   {
     title: "Home",
-    link: "#home",
+    link: "/",
   },
   {
     title: "About",
-    link: "#about",
+    link: "/about",
   },
   {
     title: "Products",
-    link: "#products",
+    link: "/products",
   },
   {
     title: "Quality",
-    link: "#quality",
+    link: "/quality",
   },
   {
     title: "Contact",
-    link: "#contact",
+    link: "/contact",
   },
 ];
 

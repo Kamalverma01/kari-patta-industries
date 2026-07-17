@@ -89,6 +89,84 @@ const products = [
     description:
       "Premium export packaging designed for international markets with superior quality standards.",
   },
+  {
+    id: 7,
+    name: "Currey Leaf Seeds",
+    category: "Seeds",
+    image: seeds,
+    logo: seeds,
+    weight: "100 Seeds",
+    origin: "High Germination",
+    rating: "4.7",
+    tag: "Premium",
+    description:
+      "Healthy and high-quality curry leaf seeds suitable for home gardening and commercial farming.",
+  },
+  {
+    id: 8,
+    name: "Curry Leaaf Seeds",
+    category: "Seeds",
+    image: seeds,
+    logo: seeds,
+    weight: "100 Seeds",
+    origin: "High Germination",
+    rating: "4.7",
+    tag: "Premium",
+    description:
+      "Healthy and high-quality curry leaf seeds suitable for home gardening and commercial farming.",
+  },
+    {
+    id: 9,
+    name: "Curry Leaaf Seeds",
+    category: "Seeds",
+    image: seeds,
+    logo: seeds,
+    weight: "100 Seeds",
+    origin: "High Germination",
+    rating: "4.7",
+    tag: "Premium",
+    description:
+      "Healthy and high-quality curry leaf seeds suitable for home gardening and commercial farming.",
+  },
+    {
+    id: 10,
+    name: "Curry Leaaf Seeds",
+    category: "Seeds",
+    image: seeds,
+    logo: seeds,
+    weight: "100 Seeds",
+    origin: "High Germination",
+    rating: "4.7",
+    tag: "Premium",
+    description:
+      "Healthy and high-quality curry leaf seeds suitable for home gardening and commercial farming.",
+  },
+    {
+    id: 11,
+    name: "Curry Leaaf Seeds",
+    category: "Seeds",
+    image: seeds,
+    logo: seeds,
+    weight: "100 Seeds",
+    origin: "High Germination",
+    rating: "4.7",
+    tag: "Premium",
+    description:
+      "Healthy and high-quality curry leaf seeds suitable for home gardening and commercial farming.",
+  },
+    {
+    id: 12,
+    name: "Curry Leaaf Seeds",
+    category: "Seeds",
+    image: seeds,
+    logo: seeds,
+    weight: "100 Seeds",
+    origin: "High Germination",
+    rating: "4.7",
+    tag: "Premium",
+    description:
+      "Healthy and high-quality curry leaf seeds suitable for home gardening and commercial farming.",
+  },
 ];
 
 export default products;

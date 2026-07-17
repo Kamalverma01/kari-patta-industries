@@ -1,13 +1,14 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { FaLeaf, FaArrowRight } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Products", href: "#products" },
-  { name: "Manufacturing", href: "#manufacturing" },
-  { name: "Quality", href: "#quality" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", to: "/" },
+  { name: "About", to: "/about" },
+  { name: "Products", to: "/products" },
+  { name: "Manufacturing", to: "/manufacturing" },
+  { name: "Quality", to: "/quality" },
+  { name: "Contact", to: "/contact" },
 ];
 
 const MobileMenu = ({ menuOpen, setMenuOpen }) => {
@@ -51,14 +52,14 @@ const MobileMenu = ({ menuOpen, setMenuOpen }) => {
 
             <nav className="flex flex-col px-6 py-8">
               {navLinks.map((item) => (
-                <a
+                <Link
                   key={item.name}
-                  href={item.href}
+                  to={item.to}
                   onClick={() => setMenuOpen(false)}
                   className="rounded-xl px-4 py-4 text-lg font-medium text-gray-700 transition-all duration-300 hover:bg-green-50 hover:text-green-700"
                 >
                   {item.name}
-                </a>
+                </Link>
               ))}
             </nav>
 

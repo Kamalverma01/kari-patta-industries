@@ -1,4 +1,3 @@
-import Navbar from "../../Navbar/Navbar";
 import Hero from "../../Hero/Hero";
 import Trusted from "../../Trusted/Trusted";
 import About from "../../About/About";
@@ -17,8 +16,6 @@ import Footer from "../../Footer/Footer";
 const Home = () => {
   return (
     <>
-      <Navbar />
-
       <section id="home">
         <Hero />
       </section>
